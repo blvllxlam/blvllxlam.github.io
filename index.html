@@ -20,6 +20,20 @@
     <link rel="stylesheet" href="header/header-fix.css">
     <link rel="stylesheet" href="language-panel/lang-fix.css">
     <link rel="stylesheet" href="maintenance/maintenance.css">
+    <style>
+        /* Portfolio follows the existing visual system without changing service cards. */
+        #projects { scroll-margin-top: 90px; }
+        .portfolio-intro { color: var(--muted); margin: -12px 0 28px; font-size: 15px; }
+        .portfolio .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .portfolio-card { display: flex; flex-direction: column; }
+        .portfolio-preview { display: block; height: auto; aspect-ratio: 4 / 3; background: var(--panel); }
+        .portfolio-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .portfolio-card .portfolio-link { margin-top: auto; text-decoration: none; }
+        .portfolio-link .portfolio-link-label { color: inherit; margin-left: 0; }
+        .portfolio-preview:focus-visible, .portfolio-link:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+        @media (max-width: 850px) { .portfolio .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .portfolio .portfolio-grid { grid-template-columns: minmax(0, 1fr); } }
+    </style>
 </head>
 <body>
     <!-- Fixed header and navigation. -->
@@ -29,6 +43,7 @@
         <nav class="nav" id="nav">
             <a class="active" href="#home">Home</a>
             <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -48,7 +63,7 @@
                 <p>I help businesses turn ideas into practical digital products — from websites and automation to creative, marketing and custom technical solutions.</p>
 
                 <div class="actions">
-                    <a class="btn primary" href="#services">Explore services <span>↗</span></a>
+                    <a class="btn primary" href="#projects"><span>View projects</span> <span aria-hidden="true">↗</span></a>
                     <a class="btn ghost" href="#contact">Contact me</a>
                 </div>
             </div>
@@ -136,11 +151,54 @@
             </div>
         </section>
 
+        <!-- Portfolio: existing visual concepts, not claimed as completed client projects. -->
+        <section class="section portfolio" id="projects">
+            <div class="section-head reveal">
+                <div>
+                    <div class="section-number">02 <i></i></div>
+                    <h2>Selected Projects</h2>
+                </div>
+                <span class="section-note">WEB / DESIGN</span>
+            </div>
+            <p class="portfolio-intro">Explore website design concepts and visual prototypes.</p>
+            <div class="project-grid portfolio-grid">
+                <article class="project-card portfolio-card reveal">
+                    <a class="project-visual portfolio-preview" href="assets/preview/Landing_GameShow_website_mobile_fixed.svg" target="_blank" rel="noopener">
+                        <img src="assets/preview/Landing_GameShow_website_mobile_fixed.svg" loading="lazy" decoding="async" alt="GameShow website concept preview">
+                    </a>
+                    <div class="project-meta">01 / LANDING</div>
+                    <h3>GameShow</h3>
+                    <p>Landing page concept with desktop and mobile layouts.</p>
+                    <a class="arrow portfolio-link" href="assets/preview/Landing_GameShow_website_mobile_fixed.svg" target="_blank" rel="noopener"><span class="portfolio-link-label">View concept</span> <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="project-card portfolio-card reveal">
+                    <a class="project-visual portfolio-preview" href="assets/preview/Visitka_Medical_BusinessCard_website_mockup.svg" target="_blank" rel="noopener">
+                        <img src="assets/preview/Visitka_Medical_BusinessCard_website_mockup.svg" loading="lazy" decoding="async" alt="Medical business card website concept preview">
+                    </a>
+                    <div class="project-meta">02 / BUSINESS WEBSITE</div>
+                    <h3>Medical business card</h3>
+                    <p>Website concept for presenting a medical professional and their services.</p>
+                    <a class="arrow portfolio-link" href="assets/preview/Visitka_Medical_BusinessCard_website_mockup.svg" target="_blank" rel="noopener"><span class="portfolio-link-label">View concept</span> <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="project-card portfolio-card reveal">
+                    <a class="project-visual portfolio-preview" href="assets/preview/Catalog_deluxe_apartments_sochi_mockup.svg" target="_blank" rel="noopener">
+                        <img src="assets/preview/Catalog_deluxe_apartments_sochi_mockup.svg" loading="lazy" decoding="async" alt="Deluxe Apartments website concept preview">
+                    </a>
+                    <div class="project-meta">03 / CATALOGUE</div>
+                    <h3>Deluxe Apartments</h3>
+                    <p>Accommodation catalogue concept with a visual property presentation.</p>
+                    <a class="arrow portfolio-link" href="assets/preview/Catalog_deluxe_apartments_sochi_mockup.svg" target="_blank" rel="noopener"><span class="portfolio-link-label">View concept</span> <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </section>
+
         <!-- Contact: replace placeholder contact links with real details. -->
         <section class="section contact" id="contact">
             <div class="contact-box reveal">
                 <div>
-                    <div class="section-number">02 <i></i> GET IN TOUCH</div>
+                    <div class="section-number">03 <i></i> <span>GET IN TOUCH</span></div>
                     <h2>Let's build<br><span>something great.</span></h2>
                     <p>Have a project in mind or want to discuss an opportunity?</p>
                 </div>
