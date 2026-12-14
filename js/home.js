@@ -4,6 +4,19 @@
     // Translation dictionary for the three supported languages.
     const T = {
         ru: {
+            "Projects": "Проекты",
+            "Selected Projects": "Избранные проекты",
+            "View projects": "Смотреть проекты",
+            "WEB / DESIGN": "ВЕБ / ДИЗАЙН",
+            "Explore website design concepts and visual prototypes.": "Примеры дизайна сайтов и визуальные прототипы.",
+            "View concept": "Смотреть концепт",
+            "01 / LANDING": "01 / ЛЕНДИНГ",
+            "02 / BUSINESS WEBSITE": "02 / САЙТ-ВИЗИТКА",
+            "03 / CATALOGUE": "03 / КАТАЛОГ",
+            "Medical business card": "Медицинская визитка",
+            "Landing page concept with desktop and mobile layouts.": "Концепт лендинга с десктопной и мобильной версиями.",
+            "Website concept for presenting a medical professional and their services.": "Концепт сайта для представления медицинского специалиста и его услуг.",
+            "Accommodation catalogue concept with a visual property presentation.": "Концепт каталога апартаментов с визуальной презентацией объектов.",
             'Home': 'Главная',
             'Services': 'Услуги',
             'Contact': 'Контакты',
@@ -32,6 +45,19 @@
             'PRICE RANGE': 'ЦЕНА'
         },
         hy: {
+            "Projects": "Նախագծեր",
+            "Selected Projects": "Ընտրված նախագծեր",
+            "View projects": "Դիտել նախագծերը",
+            "WEB / DESIGN": "ՎԵԲ / ԴԻԶԱՅՆ",
+            "Explore website design concepts and visual prototypes.": "Կայքերի դիզայնի օրինակներ և վիզուալ նախատիպեր։",
+            "View concept": "Դիտել կոնցեպտը",
+            "01 / LANDING": "01 / ԼԵՆԴԻՆԳ",
+            "02 / BUSINESS WEBSITE": "02 / ԲԻԶՆԵՍ ԿԱՅՔ",
+            "03 / CATALOGUE": "03 / ԿԱՏԱԼՈԳ",
+            "Medical business card": "Բժշկական այցեքարտ",
+            "Landing page concept with desktop and mobile layouts.": "Լենդինգի կոնցեպտ՝ համակարգչային և բջջային տարբերակներով։",
+            "Website concept for presenting a medical professional and their services.": "Կայքի կոնցեպտ՝ բժշկական մասնագետի և նրա ծառայությունների ներկայացման համար։",
+            "Accommodation catalogue concept with a visual property presentation.": "Բնակարանների կատալոգի կոնցեպտ՝ օբյեկտների վիզուալ ներկայացմամբ։",
             'Home': 'Գլխավոր',
             'Services': 'Ծառայություններ',
             'Contact': 'Կապ',
@@ -402,8 +428,18 @@
         const nav = document.querySelector('#nav');
 
         if (menuButton && nav) {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-controls', 'nav');
             menuButton.addEventListener('click', () => {
-                nav.classList.toggle('open');
+                const opened = nav.classList.toggle('open');
+                menuButton.setAttribute('aria-expanded', String(opened));
+            });
+            nav.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    nav.querySelectorAll('a').forEach((item) => item.classList.toggle('active', item === link));
+                });
             });
         }
 
